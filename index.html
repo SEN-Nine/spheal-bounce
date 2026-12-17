@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>海豹球滚滚弹弹！</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top Compact HUD -->
+    <header class="hud-top">
+      <div class="brand-badge">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>海豹球弹弹</h1>
+        <span class="bounce-pill" id="bounceCounter" title="累计弹跳碰撞次数">弹了 <strong>0</strong> 下</span>
+      </div>
+
+      <div class="hud-actions">
+        <button class="gyro-btn" id="gyroBtn" title="开启手机陀螺仪重力感应">
+          <span id="gyroIcon">📱</span>
+          <span id="gyroText">开启陀螺仪</span>
+        </button>
+        <button class="icon-btn" id="soundBtn" title="开关音效" aria-label="开关音效">
+          <span id="soundIcon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Ice Rink Bounce Arena -->
+    <main class="arena-wrap" id="arenaWrap">
+      <canvas id="arenaCanvas" class="arena-canvas" aria-label="海豹球弹跳冰场"></canvas>
+
+      <!-- Live Gravity Compass (also draggable on desktop to simulate tilting!) -->
+      <div class="gravity-dial" id="gravityDial" title="重力方向指示（电脑端可按住拖动模拟倾斜手机）">
+        <div class="dial-ring">
+          <div class="dial-cross-h"></div>
+          <div class="dial-cross-v"></div>
+          <div class="dial-dot" id="dialDot"></div>
+        </div>
+        <span class="dial-label" id="dialLabel">重力</span>
+      </div>
+
+      <!-- Subtle First-Time Gyro / Play Prompt -->
+      <div class="intro-banner" id="introBanner">
+        <div class="intro-card">
+          <img class="intro-spheal" id="introSphealImg" alt="海豹球" />
+          <h2>转动手机，让海豹球到处弹！</h2>
+          <p id="introDesc">倾斜手机控制滚动方向，摇一摇触发大弹跳；电脑端也可以直接拖甩海豹球或按方向键玩。</p>
+          <div class="intro-btns">
+            <button class="primary-btn" id="startGyroBtn">📱 开启陀螺仪开始</button>
+            <button class="ghost-btn" id="startTouchBtn">直接滑屏/鼠标玩</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast feedback -->
+      <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <!-- Bottom Tactile Control Dock -->
+    <footer class="hud-bottom">
+      <div class="preset-group" role="group" aria-label="弹性手感">
+        <button class="preset-btn active" data-preset="bouncy">🫧 超弹</button>
+        <button class="preset-btn" data-preset="ice">🧊 冰面</button>
+        <button class="preset-btn" data-preset="mochi">☁️ 软糯</button>
+      </div>
+
+      <div class="dock-right">
+        <button class="action-btn" id="rollModeBtn" title="切换滚动方式">🌀 滚滚</button>
+        <button class="action-btn" id="burstBtn" title="全部海豹球原地大弹跳">💥 弹飞!</button>
+        <button class="action-btn add-btn" id="addSphealBtn" title="再加一只海豹球（最多8只）">+ 加一只 <strong id="sphealCount">1</strong></button>
+        <button class="icon-btn small-icon" id="resetBtn" title="重置为一只" aria-label="重置为一只">↺</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/spheal-data.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
